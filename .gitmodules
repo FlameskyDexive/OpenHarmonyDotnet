@@ -1,0 +1,24 @@
+[submodule "ClangSharp"]
+	path = ClangSharp
+	url = https://github.com/dotnet/ClangSharp.git
+[submodule "core-origin"]
+	path = core-origin
+	url = https://github.com/dotnet/core.git
+[submodule "OpenHarmony.Blazor.Hybrid"]
+	path = OpenHarmony.Blazor.Hybrid
+	url = https://github.com/FlameskyDexive/OpenHarmony.Blazor.Hybrid.git
+[submodule "OpenHarmony.NDK.Bindings"]
+	path = OpenHarmony.NDK.Bindings
+	url = https://github.com/FlameskyDexive/OpenHarmony.NDK.Bindings.git
+[submodule "OpenHarmony.NET.Runtime"]
+	path = OpenHarmony.NET.Runtime
+	url = https://github.com/FlameskyDexive/OpenHarmony.NET.Runtime.git
+[submodule "PublishAotCross"]
+	path = PublishAotCross
+	url = https://github.com/FlameskyDexive/PublishAotCross.git
+[submodule "runtime"]
+	path = runtime
+	url = https://github.com/FlameskyDexive/runtime.git
+[submodule "runtime-origin"]
+	path = runtime-origin
+	url = https://github.com/dotnet/runtime.git
