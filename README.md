@@ -136,7 +136,8 @@ dotnet test .\OpenHarmony.NET.Runtime\OpenHarmony.NET.Runtime.slnx
 ### 3. 发布 NativeAOT 样例
 
 `PublishAotCross` 在 `OpenHarmonyTarget=true` 时使用 OpenHarmony SDK 的
-Clang/LLD 工具链。以下命令在 x86_64 模拟器 profile 下发布 Blazor Hybrid 样例：
+Clang/LLD 工具链。以下命令在 x86_64 模拟器 profile 下发布
+[OpenHarmony.Blazor.Hybrid](OpenHarmony.Blazor.Hybrid/README.md) 样例：
 
 ```powershell
 dotnet publish .\OpenHarmony.Blazor.Hybrid\Src\Entry\Entry.csproj `
