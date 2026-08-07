@@ -6,13 +6,13 @@
       // xengine_player_abi.h) into entry/src/main/cpp/xengine/ (see
       // HarmonyOSPlayerProjectGenerator.NativeHostStageRelativePath), so the
       // CMake entry point lives there. abiFilters is restricted to the single
-      // active ABI; the Stage template receives {{ABI}} but hvigor's abiFilters
-      // is a fixed list, so we ship both and let the libs/<abi>/ folder + the
-      // player .so (single-ABI per XEngine build) determine what ships.
+      // active ABI via {{ABI}}: each XEngine build produces a single-ABI
+      // libxengine_player.so, so the native host must be built for that ABI only
+      // (a dual-ABI filter would try to link the arm64 .so into the x86_64 build).
       "path": "./src/main/cpp/xengine/CMakeLists.txt",
       "arguments": "",
       "cppFlags": "",
-      "abiFilters": ["arm64-v8a", "x86_64"]
+      "abiFilters": ["{{ABI}}"]
     }
   },
   "buildOptionSet": [
