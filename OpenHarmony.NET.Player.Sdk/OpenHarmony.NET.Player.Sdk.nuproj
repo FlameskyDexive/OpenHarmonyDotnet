@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.Build.NoTargets">
+
+	<PropertyGroup>
+
+		<TargetFramework>netstandard2.0</TargetFramework>
+
+		<PackageId>OpenHarmony.NET.Player.Sdk</PackageId>
+		<Version Condition="'$(Version)' == ''">10.0.10-ohos.2-preview.1</Version>
+		<Authors>OpenHarmony.NET</Authors>
+		<Company>OpenHarmony.NET</Company>
+		<Description>MSBuild SDK that consolidates the OpenHarmony NativeAOT player `.so` build setup. Applying this package to an XEngine-generated csproj pulls in the PublishAotCross cross-compile targets and the OpenHarmony runtime packs and sets the sane defaults the Entry.csproj pattern relies on, so a single PackageReference yields `libxengine_player.so` via `dotnet publish`.</Description>
+		<PackageProjectUrl>https://github.com/OpenHarmony-NET/OpenHarmony.NET.Player.Sdk</PackageProjectUrl>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+
+		<!-- NoTargets ships no compile output; only the build/ props+targets and
+		     NuGet dependency graph matter. -->
+		<IncludeBuildOutput>false</IncludeBuildOutput>
+		<SuppressDependenciesWhenPacking>false</SuppressDependenciesWhenPacking>
+
+	</PropertyGroup>
+
+	<!--
+		Dependencies are what make this "just work". NuGet restore pulls them and
+		applies their buildTransitive (runtime packs) / build (PublishAotCross)
+		targets into the consuming project. Player.Sdk.targets then layers the
+		defaults on top.
+	-->
+	<ItemGroup>
+		<PackageReference Include="OpenHarmony.NET.PublishAotCross" Version="10.0.10-ohos.2-preview.1" />
+		<PackageReference Include="OpenHarmony.NET.Runtime.NativeAot.arm64-v8a" Version="10.0.10-ohos.2-preview.1" />
+		<PackageReference Include="OpenHarmony.NET.Runtime.NativeAot.x86_64" Version="10.0.10-ohos.2-preview.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="build\OpenHarmony.NET.Player.Sdk.props">
+			<Pack>true</Pack>
+			<PackagePath>build</PackagePath>
+		</None>
+		<None Include="build\OpenHarmony.NET.Player.Sdk.targets">
+			<Pack>true</Pack>
+			<PackagePath>build</PackagePath>
+		</None>
+		<None Include="README.md" Condition="Exists('README.md')">
+			<Pack>true</Pack>
+			<PackagePath>\</PackagePath>
+		</None>
+	</ItemGroup>
+
+	<!--
+		OpenHarmony.NET.Player.Sdk.targets derives the transitive dependency
+		package directories from $(NuGetPackageRoot) and re-imports
+		PublishAotCross's build targets (dotnet pack's default exclude=Build would
+		otherwise stop them flowing transitively) and pins the active-ABI runtime
+		pack paths. NuGet only generates $(Pkg...) for directly-referenced
+		packages, and the XEngine-generated consumer references only Player.Sdk
+		(and NDK.Bindings/HapTooling), so we cannot rely on $(Pkg...) here.
+	-->
+
+</Project>
