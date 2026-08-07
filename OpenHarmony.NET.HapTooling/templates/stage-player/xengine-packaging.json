@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "hap": {
+    "buildTarget": "BuildHap",
+    "verifyTarget": "VerifyHap",
+    "artifact": "entry/build/default/outputs/default/entry-default-signed.hap"
+  },
+  "app": {
+    "buildTarget": "BuildApp",
+    "verifyTarget": "VerifyApp",
+    "artifact": "entry/build/default/outputs/default/entry-default-signed.app"
+  },
+  "allowedElfDependencies": [
+    "libace_napi.z.so",
+    "libace_ndk.z.so",
+    "libhilog_ndk.z.so",
+    "libnative_window.so",
+    "libvulkan.so",
+    "libxengine_player.so",
+    "libc.so"
+  ]
+}

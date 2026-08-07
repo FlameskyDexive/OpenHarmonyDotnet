@@ -1,0 +1,6 @@
+# NuGet build artifacts
+bin/
+obj/
+
+# Local feed (packages too large to commit)
+feed/
