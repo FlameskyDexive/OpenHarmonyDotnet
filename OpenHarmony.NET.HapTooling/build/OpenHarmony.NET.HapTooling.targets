@@ -112,7 +112,17 @@
           SkipUnchangedFiles="true">
       <Output TaskParameter="CopiedFiles" ItemName="_PlayerLibCopied" />
     </Copy>
-    <Message Text="OpenHarmony.NET.HapTooling: staged player library -> $(_PlayerLibStagePath)" Importance="High" />
+    <!-- Also publish the player .so into libs/<abi>/: the host links it by name
+         (-lxengine_player via the -L in CMakeLists), so the runtime loader resolves
+         libxengine_player.so from the HAP's libs/<abi>/ folder. Without this copy the
+         HAP verifier reports 'ABI payload is missing libs/<abi>/libxengine_player.so'. -->
+    <PropertyGroup>
+      <_PlayerLibPayloadDir>$(StageRoot)\entry\libs\$(OpenHarmonyAbi)</_PlayerLibPayloadDir>
+    </PropertyGroup>
+    <Copy SourceFiles="@(_PlayerLibSource)"
+          DestinationFolder="$(_PlayerLibPayloadDir)"
+          SkipUnchangedFiles="true" />
+    <Message Text="OpenHarmony.NET.HapTooling: staged player library -> $(_PlayerLibStagePath) and $(_PlayerLibPayloadDir)\$(XEnginePlayerLibraryName)" Importance="High" />
   </Target>
 
   <!-- Stage the native runtime libraries the player .so links (libc++_shared.so
