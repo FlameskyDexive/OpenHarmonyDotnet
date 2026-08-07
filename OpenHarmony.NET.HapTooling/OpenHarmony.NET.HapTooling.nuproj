@@ -59,6 +59,10 @@
 			<Pack>true</Pack>
 			<PackagePath>\schemas</PackagePath>
 		</None>
+		<None Include="native\**\*">
+			<Pack>true</Pack>
+			<PackagePath>\native</PackagePath>
+		</None>
 	</ItemGroup>
 
 </Project>

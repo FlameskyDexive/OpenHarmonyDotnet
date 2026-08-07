@@ -149,6 +149,11 @@
       <_StageNativeLib Include="$(OpenHarmonyStageNativeLibs)" />
       <_StageNativeLibSource Include="@(_StageNativeLib -> '$(OpenHarmonyRuntimePackNativeDir)\%(Identity)')"
                              Condition="'$(OpenHarmonyRuntimePackNativeDir)' != ''" />
+      <!-- libSystem.Net.Security.Native.so is a stub shipped inside HapTooling's native/ folder
+           (the runtime pack doesn't include it because OpenHarmony has no GSS backend, but the
+           NativeAOT player still has UNDEF symbols for it). Resolve from the HapTooling package. -->
+      <_StageNativeLibSource Include="@(_StageNativeLib -> '$(MSBuildThisFileDirectory)..\native\%(Identity)')"
+                             Condition="'%(Identity)' == 'libSystem.Net.Security.Native.so'" />
       <_StageNativeLibSource Remove="@(_StageNativeLibSource)" Condition="!Exists('%(Identity)')" />
     </ItemGroup>
     <Copy SourceFiles="@(_StageNativeLibSource)"
