@@ -69,7 +69,7 @@
 			 be staged into entry/libs/<abi>/ for a loadable HAP. libc++_shared.so is
 			 always required (the NativeAOT player links libc++); the rest are
 			 staged defensively from the Player.Sdk runtime pack when present. -->
-			<OpenHarmonyStageNativeLibs Condition="'$(OpenHarmonyStageNativeLibs)' == ''">libc++_shared.so;libSystem.Net.Security.Native.so</OpenHarmonyStageNativeLibs>
+			<OpenHarmonyStageNativeLibs Condition="'$(OpenHarmonyStageNativeLibs)' == ''">libc++_shared.so;libSystem.Net.Security.Native.so;libcrypto.so.3;libssl.so.3</OpenHarmonyStageNativeLibs>
 
 	</PropertyGroup>
 

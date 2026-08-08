@@ -13,10 +13,14 @@
   "allowedElfDependencies": [
     "libace_napi.z.so",
     "libace_ndk.z.so",
+    "libc.so",
+    "libc++_shared.so",
     "libhilog_ndk.z.so",
     "libnative_window.so",
+    "libSystem.Net.Security.Native.so",
+    "libcrypto.so.3",
+    "libssl.so.3",
     "libvulkan.so",
-    "libxengine_player.so",
-    "libc.so"
+    "libxengine_player.so"
   ]
 }

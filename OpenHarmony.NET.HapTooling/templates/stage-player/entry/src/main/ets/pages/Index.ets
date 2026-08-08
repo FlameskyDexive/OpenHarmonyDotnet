@@ -72,11 +72,14 @@ struct Index {
     }
   }
 
-  // The engine reads assets from the HAP's rawfile/xengine tree. At runtime the
-  // stage context exposes that as a directory under the module's resource path.
+  // The engine reads assets from the HAP's resfile tree. OHOS unpacks the
+  // entry/src/main/resources/resfile/ directory into the app sandbox at install
+  // time and exposes its absolute on-device path through ctx.resourceDir. Unlike
+  // rawfile (which is only reachable via the ResourceManager NDK API), resfile
+  // contents are real files on disk that System.IO.File/Directory can read.
   private resolveContentRoot(): string {
     let ctx = getContext(this) as common.UIAbilityContext;
-    return ctx.filesDir;
+    return ctx.resourceDir;
   }
 
   build() {

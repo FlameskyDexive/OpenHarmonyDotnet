@@ -104,6 +104,15 @@
     <ItemGroup>
       <_PlayerLibSource Include="$(XEnginePlayerLibraryPath)" />
     </ItemGroup>
+    <!-- Copy the GSS stub into the CMake source dir so CMakeLists can link it. -->
+    <ItemGroup>
+      <_GssStubSource Include="$(MSBuildThisFileDirectory)..\native\libSystem.Net.Security.Native.so"
+                      Condition="Exists('$(MSBuildThisFileDirectory)..\native\libSystem.Net.Security.Native.so')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_GssStubSource)"
+          DestinationFolder="$(_PlayerLibStageDir)"
+          SkipUnchangedFiles="true"
+          Condition="'@(_GssStubSource)' != ''" />
     <!-- SkipUnchangedFiles makes this idempotent: if XEngine already staged an
          identical lib (BuildPipeline File.Copy overwrite:false) we no-op; if the
          caller passed a fresh -p:XEnginePlayerLibraryPath we overwrite. -->
@@ -151,7 +160,10 @@
                              Condition="'$(OpenHarmonyRuntimePackNativeDir)' != ''" />
       <!-- libSystem.Net.Security.Native.so is a stub shipped inside HapTooling's native/ folder
            (the runtime pack doesn't include it because OpenHarmony has no GSS backend, but the
-           NativeAOT player still has UNDEF symbols for it). Resolve from the HapTooling package. -->
+           NativeAOT player still has UNDEF symbols for it). Resolve from the HapTooling package.
+           libcrypto.so.3 and libssl.so.3 are the real OpenSSL builds shipped by the
+           OpenHarmony.NET runtime pack (its native/ folder) — the .NET crypto shim dlopens
+           libssl.so.3 and resolves all REQUIRED_FUNCTION symbols from it. -->
       <_StageNativeLibSource Include="@(_StageNativeLib -> '$(MSBuildThisFileDirectory)..\native\%(Identity)')"
                              Condition="'%(Identity)' == 'libSystem.Net.Security.Native.so'" />
       <_StageNativeLibSource Remove="@(_StageNativeLibSource)" Condition="!Exists('%(Identity)')" />
