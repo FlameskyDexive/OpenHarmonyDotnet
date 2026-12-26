@@ -148,8 +148,9 @@
       <!-- Player.Sdk sets OpenHarmonyRuntimePackPath for the active ABI. Fall back
            to the canonical NuGetPackageRoot layout if unset (matches Player.Sdk.targets). -->
       <OpenHarmonyDotNetPackageVersion Condition="'$(OpenHarmonyDotNetPackageVersion)' == ''">11.0.1-ohos.1-preview.1</OpenHarmonyDotNetPackageVersion>
-      <OpenHarmonyRuntimePackPath Condition="'$(OpenHarmonyRuntimePackPath)' == '' and '$(OpenHarmonyAbi)' == 'arm64-v8a'">$(NuGetPackageRoot)openharmony.net.runtime.nativeaot.arm64-v8a\$(OpenHarmonyDotNetPackageVersion)\runtime-pack</OpenHarmonyRuntimePackPath>
-      <OpenHarmonyRuntimePackPath Condition="'$(OpenHarmonyRuntimePackPath)' == '' and '$(OpenHarmonyAbi)' == 'x86_64'">$(NuGetPackageRoot)openharmony.net.runtime.nativeaot.x86_64\$(OpenHarmonyDotNetPackageVersion)\runtime-pack</OpenHarmonyRuntimePackPath>
+      <_OpenHarmonyNuGetPackageRoot Condition="'$(NuGetPackageRoot)' != ''">$([MSBuild]::EnsureTrailingSlash('$(NuGetPackageRoot)'))</_OpenHarmonyNuGetPackageRoot>
+      <OpenHarmonyRuntimePackPath Condition="'$(OpenHarmonyRuntimePackPath)' == '' and '$(OpenHarmonyAbi)' == 'arm64-v8a' and '$(_OpenHarmonyNuGetPackageRoot)' != ''">$(_OpenHarmonyNuGetPackageRoot)openharmony.net.runtime.nativeaot.arm64-v8a\$(OpenHarmonyDotNetPackageVersion)\runtime-pack</OpenHarmonyRuntimePackPath>
+      <OpenHarmonyRuntimePackPath Condition="'$(OpenHarmonyRuntimePackPath)' == '' and '$(OpenHarmonyAbi)' == 'x86_64' and '$(_OpenHarmonyNuGetPackageRoot)' != ''">$(_OpenHarmonyNuGetPackageRoot)openharmony.net.runtime.nativeaot.x86_64\$(OpenHarmonyDotNetPackageVersion)\runtime-pack</OpenHarmonyRuntimePackPath>
       <OpenHarmonyRuntimePackNativeDir Condition="'$(OpenHarmonyRuntimePackPath)' != ''">$(OpenHarmonyRuntimePackPath)\native</OpenHarmonyRuntimePackNativeDir>
     </PropertyGroup>
     <ItemGroup>

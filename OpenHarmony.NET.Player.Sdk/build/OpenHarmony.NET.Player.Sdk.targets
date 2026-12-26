@@ -42,9 +42,10 @@
       restores to.
     -->
     <OpenHarmonyDotNetPackageVersion Condition="'$(OpenHarmonyDotNetPackageVersion)' == ''">11.0.1-ohos.1-preview.1</OpenHarmonyDotNetPackageVersion>
-    <OpenHarmonyPublishAotCrossPackageDir Condition="'$(OpenHarmonyPublishAotCrossPackageDir)' == ''">$(NuGetPackageRoot)openharmony.net.publishaotcross\$(OpenHarmonyDotNetPackageVersion)\</OpenHarmonyPublishAotCrossPackageDir>
-    <OpenHarmonyRuntimeArm64PackageDir Condition="'$(OpenHarmonyRuntimeArm64PackageDir)' == ''">$(NuGetPackageRoot)openharmony.net.runtime.nativeaot.arm64-v8a\$(OpenHarmonyDotNetPackageVersion)\</OpenHarmonyRuntimeArm64PackageDir>
-    <OpenHarmonyRuntimeX64PackageDir Condition="'$(OpenHarmonyRuntimeX64PackageDir)' == ''">$(NuGetPackageRoot)openharmony.net.runtime.nativeaot.x86_64\$(OpenHarmonyDotNetPackageVersion)\</OpenHarmonyRuntimeX64PackageDir>
+    <_OpenHarmonyNuGetPackageRoot Condition="'$(NuGetPackageRoot)' != ''">$([MSBuild]::EnsureTrailingSlash('$(NuGetPackageRoot)'))</_OpenHarmonyNuGetPackageRoot>
+    <OpenHarmonyPublishAotCrossPackageDir Condition="'$(OpenHarmonyPublishAotCrossPackageDir)' == '' and '$(_OpenHarmonyNuGetPackageRoot)' != ''">$(_OpenHarmonyNuGetPackageRoot)openharmony.net.publishaotcross\$(OpenHarmonyDotNetPackageVersion)\</OpenHarmonyPublishAotCrossPackageDir>
+    <OpenHarmonyRuntimeArm64PackageDir Condition="'$(OpenHarmonyRuntimeArm64PackageDir)' == '' and '$(_OpenHarmonyNuGetPackageRoot)' != ''">$(_OpenHarmonyNuGetPackageRoot)openharmony.net.runtime.nativeaot.arm64-v8a\$(OpenHarmonyDotNetPackageVersion)\</OpenHarmonyRuntimeArm64PackageDir>
+    <OpenHarmonyRuntimeX64PackageDir Condition="'$(OpenHarmonyRuntimeX64PackageDir)' == '' and '$(_OpenHarmonyNuGetPackageRoot)' != ''">$(_OpenHarmonyNuGetPackageRoot)openharmony.net.runtime.nativeaot.x86_64\$(OpenHarmonyDotNetPackageVersion)\</OpenHarmonyRuntimeX64PackageDir>
 
     <!-- Runtime pack root for the ACTIVE ABI. -->
     <OpenHarmonyRuntimePackPath Condition="'$(OpenHarmonyAbi)' == 'arm64-v8a'">$(OpenHarmonyRuntimeArm64PackageDir)runtime-pack</OpenHarmonyRuntimePackPath>
