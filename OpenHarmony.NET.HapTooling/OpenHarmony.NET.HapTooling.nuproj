@@ -5,7 +5,7 @@
 		<TargetFramework>netstandard2.0</TargetFramework>
 
 		<PackageId>OpenHarmony.NET.HapTooling</PackageId>
-		<Version Condition="'$(Version)' == ''">10.0.10-ohos.2-preview.1</Version>
+		<Version Condition="'$(Version)' == ''">11.0.1-ohos.1-preview.1</Version>
 		<Authors>OpenHarmony.NET</Authors>
 		<Company>OpenHarmony.NET</Company>
 		<Description>Provider-owned HAP/APP packaging tooling for the XEngine HarmonyOS build pipeline. Exposes the BuildHap/VerifyHap/BuildApp/VerifyApp MSBuild targets that XEngine's HarmonyOSBuildPipeline invokes, plus the generic Stage template (Hvigor project skeleton, XComponent native-host wiring), the xengine-packaging.json contract, and the OpenHarmony SDK catalog consumed by HarmonyOSToolchainResolver.</Description>
@@ -59,9 +59,13 @@
 			<Pack>true</Pack>
 			<PackagePath>\schemas</PackagePath>
 		</None>
-		<None Include="native\**\*">
+		<None Include="native\libSystem.Net.Security.Native.so">
 			<Pack>true</Pack>
 			<PackagePath>\native</PackagePath>
+		</None>
+		<None Include="native\openssl_stub\**\*">
+			<Pack>true</Pack>
+			<PackagePath>\native\openssl_stub</PackagePath>
 		</None>
 	</ItemGroup>
 

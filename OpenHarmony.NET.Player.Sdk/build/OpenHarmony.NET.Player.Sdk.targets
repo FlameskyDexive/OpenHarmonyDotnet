@@ -41,9 +41,10 @@
       which NuGet always sets, using the same lowercase id + version layout NuGet
       restores to.
     -->
-    <OpenHarmonyPublishAotCrossPackageDir Condition="'$(OpenHarmonyPublishAotCrossPackageDir)' == ''">$(NuGetPackageRoot)openharmony.net.publishaotcross\10.0.10-ohos.2-preview.1\</OpenHarmonyPublishAotCrossPackageDir>
-    <OpenHarmonyRuntimeArm64PackageDir Condition="'$(OpenHarmonyRuntimeArm64PackageDir)' == ''">$(NuGetPackageRoot)openharmony.net.runtime.nativeaot.arm64-v8a\10.0.10-ohos.2-preview.1\</OpenHarmonyRuntimeArm64PackageDir>
-    <OpenHarmonyRuntimeX64PackageDir Condition="'$(OpenHarmonyRuntimeX64PackageDir)' == ''">$(NuGetPackageRoot)openharmony.net.runtime.nativeaot.x86_64\10.0.10-ohos.2-preview.1\</OpenHarmonyRuntimeX64PackageDir>
+    <OpenHarmonyDotNetPackageVersion Condition="'$(OpenHarmonyDotNetPackageVersion)' == ''">11.0.1-ohos.1-preview.1</OpenHarmonyDotNetPackageVersion>
+    <OpenHarmonyPublishAotCrossPackageDir Condition="'$(OpenHarmonyPublishAotCrossPackageDir)' == ''">$(NuGetPackageRoot)openharmony.net.publishaotcross\$(OpenHarmonyDotNetPackageVersion)\</OpenHarmonyPublishAotCrossPackageDir>
+    <OpenHarmonyRuntimeArm64PackageDir Condition="'$(OpenHarmonyRuntimeArm64PackageDir)' == ''">$(NuGetPackageRoot)openharmony.net.runtime.nativeaot.arm64-v8a\$(OpenHarmonyDotNetPackageVersion)\</OpenHarmonyRuntimeArm64PackageDir>
+    <OpenHarmonyRuntimeX64PackageDir Condition="'$(OpenHarmonyRuntimeX64PackageDir)' == ''">$(NuGetPackageRoot)openharmony.net.runtime.nativeaot.x86_64\$(OpenHarmonyDotNetPackageVersion)\</OpenHarmonyRuntimeX64PackageDir>
 
     <!-- Runtime pack root for the ACTIVE ABI. -->
     <OpenHarmonyRuntimePackPath Condition="'$(OpenHarmonyAbi)' == 'arm64-v8a'">$(OpenHarmonyRuntimeArm64PackageDir)runtime-pack</OpenHarmonyRuntimePackPath>

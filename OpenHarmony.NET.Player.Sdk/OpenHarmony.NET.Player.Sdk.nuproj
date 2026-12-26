@@ -5,7 +5,7 @@
 		<TargetFramework>netstandard2.0</TargetFramework>
 
 		<PackageId>OpenHarmony.NET.Player.Sdk</PackageId>
-		<Version Condition="'$(Version)' == ''">10.0.10-ohos.2-preview.1</Version>
+		<Version Condition="'$(Version)' == ''">11.0.1-ohos.1-preview.1</Version>
 		<Authors>OpenHarmony.NET</Authors>
 		<Company>OpenHarmony.NET</Company>
 		<Description>MSBuild SDK that consolidates the OpenHarmony NativeAOT player `.so` build setup. Applying this package to an XEngine-generated csproj pulls in the PublishAotCross cross-compile targets and the OpenHarmony runtime packs and sets the sane defaults the Entry.csproj pattern relies on, so a single PackageReference yields `libxengine_player.so` via `dotnet publish`.</Description>
@@ -13,38 +13,21 @@
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 
-		<!-- NoTargets ships no compile output; only the build/ props+targets and
-		     NuGet dependency graph matter. -->
+		<!-- NoTargets ships no compile output; pack via the parameterized nuspec
+		     so Player.Sdk can be packed independently of the 50 MB runtime packs
+		     while declaring the exact same NuGet dependency graph. -->
 		<IncludeBuildOutput>false</IncludeBuildOutput>
 		<SuppressDependenciesWhenPacking>false</SuppressDependenciesWhenPacking>
+		<NuspecFile>OpenHarmony.NET.Player.Sdk.nuspec</NuspecFile>
+		<NuspecProperties>version=$(Version)</NuspecProperties>
 
 	</PropertyGroup>
 
-	<!--
-		Dependencies are what make this "just work". NuGet restore pulls them and
-		applies their buildTransitive (runtime packs) / build (PublishAotCross)
-		targets into the consuming project. Player.Sdk.targets then layers the
-		defaults on top.
-	-->
 	<ItemGroup>
-		<PackageReference Include="OpenHarmony.NET.PublishAotCross" Version="10.0.10-ohos.2-preview.1" />
-		<PackageReference Include="OpenHarmony.NET.Runtime.NativeAot.arm64-v8a" Version="10.0.10-ohos.2-preview.1" />
-		<PackageReference Include="OpenHarmony.NET.Runtime.NativeAot.x86_64" Version="10.0.10-ohos.2-preview.1" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<None Include="build\OpenHarmony.NET.Player.Sdk.props">
-			<Pack>true</Pack>
-			<PackagePath>build</PackagePath>
-		</None>
-		<None Include="build\OpenHarmony.NET.Player.Sdk.targets">
-			<Pack>true</Pack>
-			<PackagePath>build</PackagePath>
-		</None>
-		<None Include="README.md" Condition="Exists('README.md')">
-			<Pack>true</Pack>
-			<PackagePath>\</PackagePath>
-		</None>
+		<None Include="build\OpenHarmony.NET.Player.Sdk.props" />
+		<None Include="build\OpenHarmony.NET.Player.Sdk.targets" />
+		<None Include="OpenHarmony.NET.Player.Sdk.nuspec" />
+		<None Include="README.md" Condition="Exists('README.md')" />
 	</ItemGroup>
 
 	<!--

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>OpenHarmony.NET.Player.Sdk</id>
+    <version>$version$</version>
+    <authors>OpenHarmony.NET</authors>
+    <license type="expression">MIT</license>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/OpenHarmony-NET/OpenHarmony.NET.Player.Sdk</projectUrl>
+    <description>MSBuild SDK that consolidates the OpenHarmony NativeAOT player `.so` build setup. Applying this package to an XEngine-generated csproj pulls in the PublishAotCross cross-compile targets and the OpenHarmony runtime packs and sets the sane defaults the Entry.csproj pattern relies on, so a single PackageReference yields `libxengine_player.so` via `dotnet publish`.</description>
+    <dependencies>
+      <group targetFramework=".NETStandard2.0">
+        <dependency id="OpenHarmony.NET.PublishAotCross" version="$version$" exclude="Build,Analyzers" />
+        <dependency id="OpenHarmony.NET.Runtime.NativeAot.arm64-v8a" version="$version$" exclude="Build,Analyzers" />
+        <dependency id="OpenHarmony.NET.Runtime.NativeAot.x86_64" version="$version$" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="build\OpenHarmony.NET.Player.Sdk.props" target="build\OpenHarmony.NET.Player.Sdk.props" />
+    <file src="build\OpenHarmony.NET.Player.Sdk.targets" target="build\OpenHarmony.NET.Player.Sdk.targets" />
+    <file src="README.md" target="README.md" />
+  </files>
+</package>

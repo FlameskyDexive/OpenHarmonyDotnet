@@ -147,8 +147,9 @@
       <_NativeLibsDestDir>$(StageRoot)\entry\libs\$(OpenHarmonyAbi)</_NativeLibsDestDir>
       <!-- Player.Sdk sets OpenHarmonyRuntimePackPath for the active ABI. Fall back
            to the canonical NuGetPackageRoot layout if unset (matches Player.Sdk.targets). -->
-      <OpenHarmonyRuntimePackPath Condition="'$(OpenHarmonyRuntimePackPath)' == '' and '$(OpenHarmonyAbi)' == 'arm64-v8a'">$(NuGetPackageRoot)openharmony.net.runtime.nativeaot.arm64-v8a\10.0.10-ohos.2-preview.1\runtime-pack</OpenHarmonyRuntimePackPath>
-      <OpenHarmonyRuntimePackPath Condition="'$(OpenHarmonyRuntimePackPath)' == '' and '$(OpenHarmonyAbi)' == 'x86_64'">$(NuGetPackageRoot)openharmony.net.runtime.nativeaot.x86_64\10.0.10-ohos.2-preview.1\runtime-pack</OpenHarmonyRuntimePackPath>
+      <OpenHarmonyDotNetPackageVersion Condition="'$(OpenHarmonyDotNetPackageVersion)' == ''">11.0.1-ohos.1-preview.1</OpenHarmonyDotNetPackageVersion>
+      <OpenHarmonyRuntimePackPath Condition="'$(OpenHarmonyRuntimePackPath)' == '' and '$(OpenHarmonyAbi)' == 'arm64-v8a'">$(NuGetPackageRoot)openharmony.net.runtime.nativeaot.arm64-v8a\$(OpenHarmonyDotNetPackageVersion)\runtime-pack</OpenHarmonyRuntimePackPath>
+      <OpenHarmonyRuntimePackPath Condition="'$(OpenHarmonyRuntimePackPath)' == '' and '$(OpenHarmonyAbi)' == 'x86_64'">$(NuGetPackageRoot)openharmony.net.runtime.nativeaot.x86_64\$(OpenHarmonyDotNetPackageVersion)\runtime-pack</OpenHarmonyRuntimePackPath>
       <OpenHarmonyRuntimePackNativeDir Condition="'$(OpenHarmonyRuntimePackPath)' != ''">$(OpenHarmonyRuntimePackPath)\native</OpenHarmonyRuntimePackNativeDir>
     </PropertyGroup>
     <ItemGroup>
@@ -291,7 +292,10 @@
          XEngine's verifier because parsing -d output reliably in MSBuild would
          require an inline code task that is fragile across SDKs. -->
     <PropertyGroup>
+      <_ReadelfPath Condition="'$(_ReadelfPath)' == '' and '$(OpenHarmonyApiLevel)' != '' and Exists('$(OpenHarmonySdkRoot)\$(OpenHarmonyApiLevel)\native\llvm\bin\llvm-readelf.exe')">"$(OpenHarmonySdkRoot)\$(OpenHarmonyApiLevel)\native\llvm\bin\llvm-readelf.exe"</_ReadelfPath>
+      <_ReadelfPath Condition="'$(_ReadelfPath)' == '' and Exists('$(OpenHarmonySdkRoot)\26.0.0\native\llvm\bin\llvm-readelf.exe')">"$(OpenHarmonySdkRoot)\26.0.0\native\llvm\bin\llvm-readelf.exe"</_ReadelfPath>
       <_ReadelfPath Condition="'$(_ReadelfPath)' == '' and Exists('$(OpenHarmonySdkRoot)\15\native\llvm\bin\llvm-readelf.exe')">"$(OpenHarmonySdkRoot)\15\native\llvm\bin\llvm-readelf.exe"</_ReadelfPath>
+      <_ReadelfPath Condition="'$(_ReadelfPath)' == '' and Exists('$(OpenHarmonySdkRoot)\13\native\llvm\bin\llvm-readelf.exe')">"$(OpenHarmonySdkRoot)\13\native\llvm\bin\llvm-readelf.exe"</_ReadelfPath>
       <_ReadelfPath Condition="'$(_ReadelfPath)' == '' and '$(OS)' == 'Windows_NT'">llvm-readelf.exe</_ReadelfPath>
       <_ReadelfPath Condition="'$(_ReadelfPath)' == '' and '$(OS)' != 'Windows_NT'">llvm-readelf</_ReadelfPath>
     </PropertyGroup>
